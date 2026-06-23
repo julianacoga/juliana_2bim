@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Eventos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrapper">
+    <h1>Consulta Eventos</h1>
+    
+    <div class="container">
+        <h3>EVENTOS</h3>
+        <div id="resultadoTodas"></div>
+    </div>
+    <div class="btn-voltar">
+    <button onclick="window.location.href='inicio.html'"> Voltar para Início</button>
+    </div>
+
+    <script>
+        const enderecoServidor = 'localhost';
+        const porta = '3001';
+        window.onload = listarTodas;
+
+        async function listarTodas() {
+            try {
+                const response = await fetch(`http://${enderecoServidor}:${porta}/eventos`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.sucesso && data.eventos.length > 0) {
+                    let tabela = '<table>';
+                    tabela += '<tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Data</th><th>Horário</th><th>Categoria</th><th>Local</th><th>Capacidade</th></tr>';
+
+                    data.eventos.forEach(evento => {
+                        tabela += `<tr>
+                            <td>${evento.id}</td>
+                            <td>${evento.nome_evento}</td>
+                            <td>${evento.descricao}</td>
+                            <td>${new Date(evento.data_evento).toLocaleDateString()}</td>
+                            <td>${evento.horario}</td>
+                            <td>${evento.categoria}</td>
+                            <td>${evento.local}</td>
+                            <td>${evento.capacidade}</td>
+                        </tr>`;
+                    });
+
+                    tabela += '</table>';
+                    document.getElementById('resultadoTodas').innerHTML = tabela;
+
+                } else if (data.sucesso && data.eventos.length === 0) {
+                    document.getElementById('resultadoTodas').innerHTML = '<span>Nenhum evento cadastrado</span>';
+                } else {
+                    document.getElementById('resultadoTodas').innerHTML = `<span class="erro">${data.mensagem}</span>`;
+                }
+
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('resultadoTodas').innerHTML = '<span class="erro">Erro na comunicação com o servidor</span>';
+            }
+        }
+
+        
+
+    </script>
+    </div>
+</body>
+
+</html>

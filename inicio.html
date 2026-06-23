@@ -1,0 +1,64 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Eventos</title>
+    </head>
+
+    <body>
+        <header>
+            <h1>NOME DO SITE</h1>
+            <input type="text" placeholder="Pesquisar...">
+        </header>
+    <br><br>
+        <section class="boas-vindas">
+            <h2>Bem-vindo ao nosso site de eventos!</h2>
+            <p>Encontre os melhores eventos na sua cidade e participe de experiências incríveis.</p>
+        </section>
+    <br><br>
+        <section id="proximos">
+            <h2>Próximos Eventos</h2>
+            <div class="cards-eventos">
+                <!-- Os cards de eventos serão inseridos aqui via JavaScript -->
+            </div>
+        </section>
+    <br><br>
+        <section id="calendario">
+        <h2>Calendário</h2>
+        <div id="calendario-area"></div>
+        </section>
+    <br><br>
+        <section id="tabela">
+        <h2>Eventos por Categoria</h2>
+        <table></table>
+        </section>
+
+        <button id="btnVerTabela"onclick="window.location.href='evento.html'">Ver Tabela de Eventos</button>  
+        
+        <script>   
+        fetch('http://localhost:3001/eventos')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.querySelector(".cards-eventos");
+                data.eventos.slice(0, 4).forEach(evento => {
+                    const link = document.createElement("a");
+                    link.href = `detalhes.html?id=${evento.id}`;
+                    link.classList.add("card");
+
+                    link.innerHTML = `
+                        <h3>${evento.nome_evento}</h3>  
+                        <p>Data: ${new Date(evento.data_evento).toLocaleDateString()}</p>
+                        <p>Local: ${evento.local}</p>
+                    `;
+                    container.appendChild(link);
+                });
+            })
+            .catch(error => console.error('Erro ao buscar eventos:', error));
+    
+        </script>
+    </body>
+
+    </html>
