@@ -79,14 +79,6 @@ section {
   transform: scale(1.05);
 }
 
-/* CALENDÁRIO */
-#calendario-area {
-    background: #1e293b;
-    padding: 20px;
-    border-radius: 12px;
-    min-height: 100px;
-}
-
 /* TABELA */
 table {
     width: 100%;

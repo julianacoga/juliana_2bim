@@ -65,6 +65,36 @@ const obterIP = () => {
 
 const ip = obterIP();
 
+app.get('/api/evento/:id', async (req, res) => {
+    try {
+        const query = `
+            SELECT id, nome_evento, descricao,
+                   data_evento, horario,
+                   categoria, local,
+                   capacidade, criado_em
+            FROM EVENTO
+            WHERE id = $1
+        `;
+
+        const result = await pool.query(query, [req.params.id]);
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                erro: "Evento não encontrado"
+            });
+        }
+
+        res.json(result.rows[0]);
+
+    } catch (error) {
+        console.log(error);
+
+        res.status(500).json({
+            erro: "Erro ao buscar evento"
+        });
+    }
+});
+
 app.listen(port, '0.0.0.0', () => {
     console.log(`Servidor rodando em http://${ip}:${port}`);
     console.log(`Rotas disponíveis:`);

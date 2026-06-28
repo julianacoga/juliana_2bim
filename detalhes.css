@@ -1,0 +1,70 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    color: white;
+}
+
+/* topo */
+
+header {
+    background-color: #111827;
+    padding: 20px 50px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 2rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* conteúdo */
+
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+#nome_evento {
+    color: #38bdf8;
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+.detalhes {
+    background-color: #1e293b;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.info {
+    margin-bottom: 25px;
+}
+
+.info h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.info p {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.voltar {
+    display: inline-block;
+    margin-top: 30px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.voltar:hover {
+    opacity: 0.9;
+}

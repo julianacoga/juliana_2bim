@@ -3,24 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evento - Detalhes</title>
+    <title>eventos - Detalhes</title>
+    <link rel="stylesheet" href="detalhes.css">
 </head>
 <body>
-<h1 id="titulo"></h1>
-<p id="data"></p>
-<p id="local"></p>
+    <h1 id="nome_evento"></h1>
+    <p id="data_evento"></p>
+    <p id="local"></p>
+    <p id="descricao"></p>
+    <p id="categoria"></p>
+    <p id="capacidade"></p>
+    <button onclick="window.location.href='inicio.html'">Voltar para Início</button>
 
-<script>
-const params = new URLSearchParams(window.location.search);
-const id = params.get("id");
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
 
-fetch(`http://localhost:3000/api/eventos/${id}`)
-  .then(res => res.json())
-  .then(evento => {
-    document.getElementById("titulo").innerText = evento.nome;
-    document.getElementById("data").innerText = evento.data;
-    document.getElementById("local").innerText = evento.local;
-  });
-</script>
+  
+
+    fetch(`http://localhost:3001/api/evento/${id}`)
+    .then(res => res.json())
+    .then(evento => {
+        
+        const dataFormatada = new Date(evento.data_evento).toLocaleDateString("pt-BR");
+
+        document.getElementById("nome_evento").innerText = evento.nome_evento;
+        document.getElementById("data_evento").innerText = "Data: " + dataFormatada;
+        document.getElementById("local").innerText = "Local :" + evento.local;
+        document.getElementById("descricao").innerText = "Descrição: " + evento.descricao;
+        document.getElementById("categoria").innerText = "Categoria: " + evento.categoria;
+        document.getElementById("capacidade").innerText = "Capacidade: " + evento.capacidade;
+    });
+    </script>
+
 </body>
 </html>
